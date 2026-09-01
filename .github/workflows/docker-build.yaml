@@ -35,9 +35,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
+          python -m pip install pytest
 
       - name: Compile exporter package
         run: python -m compileall exporter
+
+      - name: Run tests
+        run: pytest tests/ -v
 
   build:
     runs-on: ubuntu-latest
